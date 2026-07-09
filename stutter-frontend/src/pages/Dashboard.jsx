@@ -1,9 +1,23 @@
 import Recorder from "../components/Recorder";
+import { useNavigate } from "react-router-dom";
 
 function Dashboard() {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.removeItem("auth");
+    navigate("/");
+  };
+
   return (
     <div style={{ padding: "40px", fontFamily: "sans-serif" }}>
       <h1>Stutter Support</h1>
+      <button
+        onClick={handleLogout}
+        style={{ padding: "8px 12px", fontSize: "14px", marginTop: "8px" }}
+      >
+        Log out
+      </button>
 
       <section style={{ marginTop: "40px" }}>
         <h2>🎙 今日の録音</h2>
